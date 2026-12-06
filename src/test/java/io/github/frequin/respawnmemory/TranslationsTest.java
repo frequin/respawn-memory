@@ -46,6 +46,28 @@ class TranslationsTest {
 	}
 
 	@Test
+	void frenchSkippedPointTextsAreThoseOfTheSpec() throws Exception {
+		Map<String, String> fr = lang("fr_fr");
+
+		assertEquals("Lit à 10 64 -20 obstrué : réapparition au point suivant", String.format(fr.get("respawn_memory.skipped.bed.obstructed"), 10, 64, -20));
+		assertEquals("Lit à 10 64 -20 détruit : réapparition au point suivant", String.format(fr.get("respawn_memory.skipped.bed.gone"), 10, 64, -20));
+		assertEquals("Ancre à 10 64 -20 vide : réapparition au point suivant", String.format(fr.get("respawn_memory.skipped.anchor.empty"), 10, 64, -20));
+		assertEquals("Ancre à 10 64 -20 obstruée : réapparition au point suivant", String.format(fr.get("respawn_memory.skipped.anchor.obstructed"), 10, 64, -20));
+		assertEquals("Ancre à 10 64 -20 détruite : réapparition au point suivant", String.format(fr.get("respawn_memory.skipped.anchor.gone"), 10, 64, -20));
+		assertEquals("Point fixé par commande à 10 64 -20 obstrué : réapparition au point suivant", String.format(fr.get("respawn_memory.skipped.command.obstructed"), 10, 64, -20));
+		assertEquals("Point fixé par commande à 10 64 -20 introuvable : réapparition au point suivant", String.format(fr.get("respawn_memory.skipped.command.gone"), 10, 64, -20));
+	}
+
+	@Test
+	void englishSkippedPointTextsAreTheDirectTranslation() throws Exception {
+		Map<String, String> en = lang("en_us");
+
+		assertEquals("Bed at 10 64 -20 obstructed: respawning at the next point", String.format(en.get("respawn_memory.skipped.bed.obstructed"), 10, 64, -20));
+		assertEquals("Bed at 10 64 -20 destroyed: respawning at the next point", String.format(en.get("respawn_memory.skipped.bed.gone"), 10, 64, -20));
+		assertEquals("Anchor at 10 64 -20 empty: respawning at the next point", String.format(en.get("respawn_memory.skipped.anchor.empty"), 10, 64, -20));
+	}
+
+	@Test
 	void englishTextsAreTheDirectTranslation() throws Exception {
 		Map<String, String> en = lang("en_us");
 

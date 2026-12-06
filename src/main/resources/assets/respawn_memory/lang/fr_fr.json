@@ -1,6 +1,13 @@
 {
   "respawn_memory.point.memorized": "Point de réapparition mémorisé (%s/%s)",
   "respawn_memory.point.forgotten": "Point oublié : %s à %s %s %s (%s)",
+  "respawn_memory.skipped.bed.obstructed": "Lit à %s %s %s obstrué : réapparition au point suivant",
+  "respawn_memory.skipped.bed.gone": "Lit à %s %s %s détruit : réapparition au point suivant",
+  "respawn_memory.skipped.anchor.empty": "Ancre à %s %s %s vide : réapparition au point suivant",
+  "respawn_memory.skipped.anchor.obstructed": "Ancre à %s %s %s obstruée : réapparition au point suivant",
+  "respawn_memory.skipped.anchor.gone": "Ancre à %s %s %s détruite : réapparition au point suivant",
+  "respawn_memory.skipped.command.obstructed": "Point fixé par commande à %s %s %s obstrué : réapparition au point suivant",
+  "respawn_memory.skipped.command.gone": "Point fixé par commande à %s %s %s introuvable : réapparition au point suivant",
   "respawn_memory.point.replaced.bed": "Point de réapparition déplacé (remplace le lit à %s, %s)",
   "respawn_memory.point.replaced.anchor": "Point de réapparition déplacé (remplace l'ancre à %s, %s)",
   "respawn_memory.point.replaced.command": "Point de réapparition déplacé (remplace le point fixé par commande à %s, %s)",

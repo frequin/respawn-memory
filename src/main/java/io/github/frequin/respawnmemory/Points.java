@@ -45,15 +45,19 @@ public final class Points {
 	}
 
 	/**
-	 * The kind of a Point defined with {@code config}, from the block at its position: bed if {@code #minecraft:beds},
-	 * anchor if a respawn anchor, command otherwise (spec section 6). A missing dimension counts as command.
+	 * The kind of a Point defined with {@code config}, from the block at its position (see {@link #kindOf}). A missing
+	 * dimension counts as command.
 	 */
 	public static Kind kindAt(MinecraftServer server, ServerPlayer.RespawnConfig config) {
 		ServerLevel level = server.getLevel(config.respawnData().dimension());
-		if (level == null) {
-			return Kind.COMMAND;
-		}
-		BlockState state = level.getBlockState(config.respawnData().pos());
+		return level == null ? Kind.COMMAND : kindOf(level.getBlockState(config.respawnData().pos()));
+	}
+
+	/**
+	 * The kind a block gives a Point (spec section 6): bed if {@code #minecraft:beds}, anchor if a respawn anchor, command
+	 * otherwise. At respawn, also tells whether a bed or anchor Point still has its block.
+	 */
+	public static Kind kindOf(BlockState state) {
 		if (state.is(BlockTags.BEDS)) {
 			return Kind.BED;
 		}

@@ -1,8 +1,11 @@
 package io.github.frequin.respawnmemory;
 
+import java.util.Locale;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
+import io.github.frequin.respawnmemory.memory.Choice;
 import io.github.frequin.respawnmemory.memory.Kind;
 import io.github.frequin.respawnmemory.memory.Point;
 
@@ -13,6 +16,7 @@ public final class Messages {
 	public static final String FORGOTTEN = "respawn_memory.point.forgotten";
 	/** One key per kind ({@code .bed}, {@code .anchor}, {@code .command}): French needs the article (« le lit », « l'ancre »). */
 	public static final String REPLACED_PREFIX = "respawn_memory.point.replaced.";
+	public static final String SKIPPED_PREFIX = "respawn_memory.skipped.";
 	public static final String KIND_PREFIX = "respawn_memory.kind.";
 	public static final String DIMENSION_PREFIX = "respawn_memory.dimension";
 
@@ -33,6 +37,13 @@ public final class Messages {
 	/** « Point de réapparition déplacé (remplace le lit à x, z) ». */
 	public static Component replaced(Point point) {
 		return Component.translatable(REPLACED_PREFIX + point.kind().id(), point.x(), point.z());
+	}
+
+	/** « Lit à x y z obstrué : réapparition au point suivant », and the like for each kind and reason. */
+	public static Component skipped(Choice.Skip skip) {
+		Point point = skip.point();
+		String key = SKIPPED_PREFIX + point.kind().id() + "." + skip.reason().name().toLowerCase(Locale.ROOT);
+		return Component.translatable(key, point.x(), point.y(), point.z());
 	}
 
 	/** The label of a kind: « lit », « ancre », « point fixé par commande ». */

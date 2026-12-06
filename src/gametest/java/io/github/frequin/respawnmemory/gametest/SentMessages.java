@@ -16,6 +16,12 @@ public final class SentMessages {
 	public record Sent(String key, List<Object> args, boolean overlay) {
 	}
 
+	/**
+	 * Stands for vanilla's "You have no home bed or charged respawn anchor..." message, which the client writes when it
+	 * receives the {@code NO_RESPAWN_BLOCK_AVAILABLE} game event; recorded in sending order with the other messages.
+	 */
+	public static final String NO_RESPAWN_BLOCK = "block.minecraft.spawn.not_valid";
+
 	private static final Map<UUID, List<Sent>> BY_PLAYER = new ConcurrentHashMap<>();
 
 	private SentMessages() {

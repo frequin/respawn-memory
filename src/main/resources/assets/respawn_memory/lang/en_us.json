@@ -1,6 +1,13 @@
 {
   "respawn_memory.point.memorized": "Respawn point memorized (%s/%s)",
   "respawn_memory.point.forgotten": "Forgotten point: %s at %s %s %s (%s)",
+  "respawn_memory.skipped.bed.obstructed": "Bed at %s %s %s obstructed: respawning at the next point",
+  "respawn_memory.skipped.bed.gone": "Bed at %s %s %s destroyed: respawning at the next point",
+  "respawn_memory.skipped.anchor.empty": "Anchor at %s %s %s empty: respawning at the next point",
+  "respawn_memory.skipped.anchor.obstructed": "Anchor at %s %s %s obstructed: respawning at the next point",
+  "respawn_memory.skipped.anchor.gone": "Anchor at %s %s %s destroyed: respawning at the next point",
+  "respawn_memory.skipped.command.obstructed": "Point set by command at %s %s %s obstructed: respawning at the next point",
+  "respawn_memory.skipped.command.gone": "Point set by command at %s %s %s missing: respawning at the next point",
   "respawn_memory.point.replaced.bed": "Respawn point moved (replaces the bed at %s, %s)",
   "respawn_memory.point.replaced.anchor": "Respawn point moved (replaces the anchor at %s, %s)",
   "respawn_memory.point.replaced.command": "Respawn point moved (replaces the point set by command at %s, %s)",
