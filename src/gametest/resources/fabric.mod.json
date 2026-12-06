@@ -6,7 +6,8 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "io.github.frequin.respawnmemory.gametest.SmokeGameTests"
+      "io.github.frequin.respawnmemory.gametest.SmokeGameTests",
+      "io.github.frequin.respawnmemory.gametest.ClientRequirementGameTests"
     ]
   },
   "depends": {

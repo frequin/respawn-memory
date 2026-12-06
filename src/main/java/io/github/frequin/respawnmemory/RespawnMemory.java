@@ -5,6 +5,8 @@ import org.apache.logging.log4j.Logger;
 
 import net.fabricmc.api.ModInitializer;
 
+import io.github.frequin.respawnmemory.network.ClientRequirement;
+
 public class RespawnMemory implements ModInitializer {
 
 	public static final String MOD_ID = "respawn_memory";
@@ -12,6 +14,7 @@ public class RespawnMemory implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ClientRequirement.register();
 		LOGGER.info("Respawn Memory loaded");
 	}
 
