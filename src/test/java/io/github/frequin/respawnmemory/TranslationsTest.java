@@ -1,6 +1,7 @@
 package io.github.frequin.respawnmemory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.InputStreamReader;
@@ -43,6 +44,23 @@ class TranslationsTest {
 		assertEquals("point fixé par commande", fr.get("respawn_memory.kind.command"));
 		assertEquals("Nether", fr.get("respawn_memory.dimension.minecraft.the_nether"));
 		assertEquals("End", fr.get("respawn_memory.dimension.minecraft.the_end"));
+	}
+
+	/** The world creation screen and {@code /gamerule} show the name and the description of each gamerule. */
+	@Test
+	void gamerulesHaveANameAndADescriptionInBothLanguages() throws Exception {
+		for (String code : new String[] {"en_us", "fr_fr"}) {
+			Map<String, String> lang = lang(code);
+			for (String rule : new String[] {"memory_size", "replace_radius"}) {
+				String key = "gamerule.respawn_memory." + rule;
+				assertFalse(lang.getOrDefault(key, "").isBlank(), code + " " + key);
+				assertFalse(lang.getOrDefault(key + ".description", "").isBlank(), code + " " + key + ".description");
+			}
+		}
+		assertEquals("Taille de la Mémoire de réapparition", lang("fr_fr").get("gamerule.respawn_memory.memory_size"));
+		assertEquals("Rayon de remplacement", lang("fr_fr").get("gamerule.respawn_memory.replace_radius"));
+		assertEquals("Respawn memory size", lang("en_us").get("gamerule.respawn_memory.memory_size"));
+		assertEquals("Replacement radius", lang("en_us").get("gamerule.respawn_memory.replace_radius"));
 	}
 
 	@Test

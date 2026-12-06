@@ -14,6 +14,7 @@ public class RespawnMemory implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		RespawnMemoryGameRules.register();
 		PlayerMemory.register();
 		ClientRequirement.register();
 		VanillaImport.register();

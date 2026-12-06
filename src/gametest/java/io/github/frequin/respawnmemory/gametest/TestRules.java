@@ -10,7 +10,7 @@ import io.github.frequin.respawnmemory.memory.Rules;
 
 /**
  * Rules forced for one player, read by {@code PointDefinitionsRulesMixin} instead of the server's gamerules. Lets tests
- * that put several beds a few blocks apart keep them all (radius 0) until the gamerules exist (issue #4). Each
+ * that put several beds a few blocks apart keep them all (radius 0) without touching the server-wide gamerules. Each
  * test has its own players, so an override cannot reach another test, even one running in the same tick;
  * {@link TestPlayers#leave} drops it.
  */

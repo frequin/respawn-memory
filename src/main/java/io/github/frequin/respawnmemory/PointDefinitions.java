@@ -47,12 +47,12 @@ public final class PointDefinitions {
 	}
 
 	/**
-	 * The creation rules for {@code player}'s Points. Fixed defaults until the gamerules (issue #4).
+	 * The creation rules for {@code player}'s Points: the server's gamerules (see {@link RespawnMemoryGameRules#rules}).
 	 * <p>
 	 * Also the seam of the game tests: {@code PointDefinitionsRulesMixin} (src/gametest) replaces the result to force
-	 * rules for one player. Keep every read of the rules going through here.
+	 * rules for one player without touching the server-wide gamerules. Keep every read of the rules going through here.
 	 */
 	public static Rules rules(ServerPlayer player) {
-		return Rules.DEFAULT;
+		return RespawnMemoryGameRules.rules(player.level().getServer());
 	}
 }

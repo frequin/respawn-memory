@@ -16,5 +16,9 @@
   "respawn_memory.kind.command": "point fixé par commande",
   "respawn_memory.dimension.minecraft.overworld": "Overworld",
   "respawn_memory.dimension.minecraft.the_nether": "Nether",
-  "respawn_memory.dimension.minecraft.the_end": "End"
+  "respawn_memory.dimension.minecraft.the_end": "End",
+  "gamerule.respawn_memory.memory_size": "Taille de la Mémoire de réapparition",
+  "gamerule.respawn_memory.memory_size.description": "Nombre de points de réapparition mémorisés par joueur (1 à 9).",
+  "gamerule.respawn_memory.replace_radius": "Rayon de remplacement",
+  "gamerule.respawn_memory.replace_radius.description": "Un nouveau point de réapparition remplace les points mémorisés à moins de ce nombre de blocs, à l'horizontale, dans la même dimension (0 à 4096, 0 = pas de remplacement)."
 }
