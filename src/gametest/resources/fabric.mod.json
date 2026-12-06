@@ -12,7 +12,8 @@
       "io.github.frequin.respawnmemory.gametest.SmokeGameTests",
       "io.github.frequin.respawnmemory.gametest.PointCreationGameTests",
       "io.github.frequin.respawnmemory.gametest.MemoryPersistenceGameTests",
-      "io.github.frequin.respawnmemory.gametest.ClientRequirementGameTests"
+      "io.github.frequin.respawnmemory.gametest.ClientRequirementGameTests",
+      "io.github.frequin.respawnmemory.gametest.VanillaImportGameTests"
     ]
   },
   "mixins": [

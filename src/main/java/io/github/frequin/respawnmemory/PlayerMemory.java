@@ -15,7 +15,7 @@ import io.github.frequin.respawnmemory.memory.Point;
 
 /**
  * Where each player's Respawn Memory lives: a persistent player attachment, copied on death, never synced to clients.
- * A player without the attachment has no Memory yet (see the import of issue #5).
+ * A player without the attachment has no Memory yet: {@link VanillaImport} creates it when they join.
  */
 public final class PlayerMemory {
 
