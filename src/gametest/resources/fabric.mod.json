@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "respawn_memory-gametest",
+  "version": "1.0.0",
+  "name": "Respawn Memory game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.frequin.respawnmemory.gametest.SmokeGameTests"
+    ]
+  },
+  "depends": {
+    "respawn_memory": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

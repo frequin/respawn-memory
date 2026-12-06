@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "respawn_memory",
+  "version": "${version}",
+
+  "name": "Respawn Memory",
+  "description": "Remembers your last three respawn points (beds, anchors, /spawnpoint) and respawns you at the most recent one still usable.",
+  "authors": [
+    "Florent Requin"
+  ],
+  "contact": {
+    "homepage": "https://github.com/frequin/respawn-memory",
+    "sources": "https://github.com/frequin/respawn-memory",
+    "issues": "https://github.com/frequin/respawn-memory/issues"
+  },
+
+  "license": "MIT",
+
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.frequin.respawnmemory.RespawnMemory"
+    ],
+    "client": [
+      "io.github.frequin.respawnmemory.RespawnMemoryClient"
+    ]
+  },
+  "mixins": [
+    "respawn_memory.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}"
+  }
+}
