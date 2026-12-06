@@ -14,6 +14,7 @@ public class RespawnMemory implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		PlayerMemory.register();
 		ClientRequirement.register();
 		LOGGER.info("Respawn Memory loaded");
 	}

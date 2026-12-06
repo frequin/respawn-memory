@@ -5,11 +5,19 @@
   "name": "Respawn Memory game tests",
   "environment": "*",
   "entrypoints": {
+    "main": [
+      "io.github.frequin.respawnmemory.gametest.TestDaytime"
+    ],
     "fabric-gametest": [
       "io.github.frequin.respawnmemory.gametest.SmokeGameTests",
+      "io.github.frequin.respawnmemory.gametest.PointCreationGameTests",
+      "io.github.frequin.respawnmemory.gametest.MemoryPersistenceGameTests",
       "io.github.frequin.respawnmemory.gametest.ClientRequirementGameTests"
     ]
   },
+  "mixins": [
+    "respawn_memory-gametest.mixins.json"
+  ],
   "depends": {
     "respawn_memory": "*",
     "fabric-gametest-api-v1": "*"

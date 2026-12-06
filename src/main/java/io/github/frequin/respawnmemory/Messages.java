@@ -1,0 +1,41 @@
+package io.github.frequin.respawnmemory;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+
+import io.github.frequin.respawnmemory.memory.Kind;
+import io.github.frequin.respawnmemory.memory.Point;
+
+/** The mod's player-facing texts (spec section 5). Every text goes through a {@code respawn_memory.} key. */
+public final class Messages {
+
+	public static final String MEMORIZED = "respawn_memory.point.memorized";
+	public static final String FORGOTTEN = "respawn_memory.point.forgotten";
+	public static final String KIND_PREFIX = "respawn_memory.kind.";
+	public static final String DIMENSION_PREFIX = "respawn_memory.dimension";
+
+	private Messages() {
+	}
+
+	/** « Point de réapparition mémorisé (2/3) »: Points after the addition / size of the Memory. */
+	public static Component memorized(int count, int size) {
+		return Component.translatable(MEMORIZED, count, size);
+	}
+
+	/** « Point oublié : lit à x y z (Overworld) ». */
+	public static Component forgotten(Point point) {
+		return Component.translatable(FORGOTTEN,
+			kind(point.kind()), point.x(), point.y(), point.z(), dimension(point.dimension()));
+	}
+
+	/** The label of a kind: « lit », « ancre », « point fixé par commande ». */
+	public static Component kind(Kind kind) {
+		return Component.translatable(KIND_PREFIX + kind.id());
+	}
+
+	/** A dimension's translated name, or its identifier for a dimension the mod does not know (modded). */
+	public static Component dimension(String dimension) {
+		Identifier id = Identifier.parse(dimension);
+		return Component.translatableWithFallback(id.toLanguageKey(DIMENSION_PREFIX), id.toString());
+	}
+}

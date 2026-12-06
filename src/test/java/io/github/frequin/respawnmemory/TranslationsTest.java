@@ -1,0 +1,54 @@
+package io.github.frequin.respawnmemory;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+import org.junit.jupiter.api.Test;
+
+/** Both languages ship every text, and the French texts are those of the spec (section 5). */
+class TranslationsTest {
+
+	private static Map<String, String> lang(String code) throws Exception {
+		String path = "/assets/respawn_memory/lang/" + code + ".json";
+		try (Reader reader = new InputStreamReader(TranslationsTest.class.getResourceAsStream(path), StandardCharsets.UTF_8)) {
+			return new Gson().fromJson(reader, new TypeToken<Map<String, String>>() { }.getType());
+		}
+	}
+
+	@Test
+	void englishAndFrenchHaveTheSameKeys() throws Exception {
+		assertEquals(lang("en_us").keySet(), lang("fr_fr").keySet());
+	}
+
+	@Test
+	void frenchTextsAreThoseOfTheSpec() throws Exception {
+		Map<String, String> fr = lang("fr_fr");
+
+		assertEquals("Point de réapparition mémorisé (2/3)", String.format(fr.get("respawn_memory.point.memorized"), 2, 3));
+		assertEquals("Point oublié : lit à 10 64 -20 (Overworld)", String.format(fr.get("respawn_memory.point.forgotten"),
+			fr.get("respawn_memory.kind.bed"), 10, 64, -20, fr.get("respawn_memory.dimension.minecraft.overworld")));
+		assertEquals("ancre", fr.get("respawn_memory.kind.anchor"));
+		assertEquals("point fixé par commande", fr.get("respawn_memory.kind.command"));
+		assertEquals("Nether", fr.get("respawn_memory.dimension.minecraft.the_nether"));
+		assertEquals("End", fr.get("respawn_memory.dimension.minecraft.the_end"));
+	}
+
+	@Test
+	void englishTextsAreTheDirectTranslation() throws Exception {
+		Map<String, String> en = lang("en_us");
+
+		assertEquals("Respawn point memorized (2/3)", String.format(en.get("respawn_memory.point.memorized"), 2, 3));
+		assertEquals("Forgotten point: bed at 10 64 -20 (Overworld)", String.format(en.get("respawn_memory.point.forgotten"),
+			en.get("respawn_memory.kind.bed"), 10, 64, -20, en.get("respawn_memory.dimension.minecraft.overworld")));
+		assertNotNull(en.get("respawn_memory.kind.anchor"));
+		assertNotNull(en.get("respawn_memory.kind.command"));
+	}
+}

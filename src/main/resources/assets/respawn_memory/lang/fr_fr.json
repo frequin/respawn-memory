@@ -1,1 +1,10 @@
-{}
+{
+  "respawn_memory.point.memorized": "Point de réapparition mémorisé (%s/%s)",
+  "respawn_memory.point.forgotten": "Point oublié : %s à %s %s %s (%s)",
+  "respawn_memory.kind.bed": "lit",
+  "respawn_memory.kind.anchor": "ancre",
+  "respawn_memory.kind.command": "point fixé par commande",
+  "respawn_memory.dimension.minecraft.overworld": "Overworld",
+  "respawn_memory.dimension.minecraft.the_nether": "Nether",
+  "respawn_memory.dimension.minecraft.the_end": "End"
+}
