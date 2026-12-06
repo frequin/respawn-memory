@@ -38,12 +38,20 @@ public final class PointDefinitions {
 		PlayerMemory.set(player, definition.memory());
 
 		player.sendOverlayMessage(Messages.memorized(definition.memory().points().size(), rules.memorySize()));
+		for (Point replaced : definition.replaced()) {
+			player.sendSystemMessage(Messages.replaced(replaced));
+		}
 		for (Point forgotten : definition.forgotten()) {
 			player.sendSystemMessage(Messages.forgotten(forgotten));
 		}
 	}
 
-	/** The creation rules for {@code player}'s Points. Fixed defaults until the gamerules (issue #4). */
+	/**
+	 * The creation rules for {@code player}'s Points. Fixed defaults until the gamerules (issue #4).
+	 * <p>
+	 * Also the seam of the game tests: {@code PointDefinitionsRulesMixin} (src/gametest) replaces the result to force
+	 * rules for one player. Keep every read of the rules going through here.
+	 */
 	public static Rules rules(ServerPlayer player) {
 		return Rules.DEFAULT;
 	}

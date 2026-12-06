@@ -1,6 +1,9 @@
 {
   "respawn_memory.point.memorized": "Point de réapparition mémorisé (%s/%s)",
   "respawn_memory.point.forgotten": "Point oublié : %s à %s %s %s (%s)",
+  "respawn_memory.point.replaced.bed": "Point de réapparition déplacé (remplace le lit à %s, %s)",
+  "respawn_memory.point.replaced.anchor": "Point de réapparition déplacé (remplace l'ancre à %s, %s)",
+  "respawn_memory.point.replaced.command": "Point de réapparition déplacé (remplace le point fixé par commande à %s, %s)",
   "respawn_memory.kind.bed": "lit",
   "respawn_memory.kind.anchor": "ancre",
   "respawn_memory.kind.command": "point fixé par commande",

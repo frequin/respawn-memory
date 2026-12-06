@@ -16,6 +16,8 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.ValueInput;
 
+import io.github.frequin.respawnmemory.memory.Rules;
+
 /**
  * Connects mock players the way a real login does: saved player data (including attachments) is loaded before the
  * player is placed, and {@link #leave} saves it. Packets go to an embedded channel and are dropped.
@@ -47,8 +49,16 @@ public final class TestPlayers {
 		return player;
 	}
 
-	/** Disconnects the player; the server saves their data. */
+	/** A new player whose Points follow {@code rules} instead of the server's gamerules (see {@link TestRules}). */
+	public static ServerPlayer join(GameTestHelper helper, Rules rules) {
+		ServerPlayer player = join(helper);
+		TestRules.use(player, rules);
+		return player;
+	}
+
+	/** Disconnects the player, dropping their forced rules; the server saves their data. */
 	public static void leave(GameTestHelper helper, ServerPlayer player) {
+		TestRules.clear(player);
 		helper.getLevel().getServer().getPlayerList().remove(player);
 	}
 

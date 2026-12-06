@@ -35,6 +35,10 @@ class TranslationsTest {
 		assertEquals("Point de réapparition mémorisé (2/3)", String.format(fr.get("respawn_memory.point.memorized"), 2, 3));
 		assertEquals("Point oublié : lit à 10 64 -20 (Overworld)", String.format(fr.get("respawn_memory.point.forgotten"),
 			fr.get("respawn_memory.kind.bed"), 10, 64, -20, fr.get("respawn_memory.dimension.minecraft.overworld")));
+		assertEquals("Point de réapparition déplacé (remplace le lit à 10, -20)", String.format(fr.get("respawn_memory.point.replaced.bed"), 10, -20));
+		assertEquals("Point de réapparition déplacé (remplace l'ancre à 10, -20)", String.format(fr.get("respawn_memory.point.replaced.anchor"), 10, -20));
+		assertEquals("Point de réapparition déplacé (remplace le point fixé par commande à 10, -20)",
+			String.format(fr.get("respawn_memory.point.replaced.command"), 10, -20));
 		assertEquals("ancre", fr.get("respawn_memory.kind.anchor"));
 		assertEquals("point fixé par commande", fr.get("respawn_memory.kind.command"));
 		assertEquals("Nether", fr.get("respawn_memory.dimension.minecraft.the_nether"));
@@ -48,6 +52,10 @@ class TranslationsTest {
 		assertEquals("Respawn point memorized (2/3)", String.format(en.get("respawn_memory.point.memorized"), 2, 3));
 		assertEquals("Forgotten point: bed at 10 64 -20 (Overworld)", String.format(en.get("respawn_memory.point.forgotten"),
 			en.get("respawn_memory.kind.bed"), 10, 64, -20, en.get("respawn_memory.dimension.minecraft.overworld")));
+		assertEquals("Respawn point moved (replaces the bed at 10, -20)", String.format(en.get("respawn_memory.point.replaced.bed"), 10, -20));
+		assertEquals("Respawn point moved (replaces the anchor at 10, -20)", String.format(en.get("respawn_memory.point.replaced.anchor"), 10, -20));
+		assertEquals("Respawn point moved (replaces the point set by command at 10, -20)",
+			String.format(en.get("respawn_memory.point.replaced.command"), 10, -20));
 		assertNotNull(en.get("respawn_memory.kind.anchor"));
 		assertNotNull(en.get("respawn_memory.kind.command"));
 	}

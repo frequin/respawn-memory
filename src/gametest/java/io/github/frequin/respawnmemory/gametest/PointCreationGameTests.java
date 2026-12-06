@@ -18,7 +18,8 @@ import io.github.frequin.respawnmemory.memory.Kind;
 import io.github.frequin.respawnmemory.memory.Point;
 
 /**
- * Creation of Points from beds, anchors and /spawnpoint: reuse, forgetting, messages (issue #1).
+ * Creation of Points from beds, anchors and /spawnpoint: reuse, forgetting, messages (issue #1). The players have
+ * replacement off: these tests put Points a few blocks apart (replacement: {@link ReplacementGameTests}).
  */
 public class PointCreationGameTests {
 
@@ -43,7 +44,7 @@ public class PointCreationGameTests {
 
 	@GameTest
 	public void aBedMemorizesTheFirstPoint(GameTestHelper helper) {
-		ServerPlayer player = TestPlayers.join(helper);
+		ServerPlayer player = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
 		BlockPos head = TestBlocks.placeBed(helper, new BlockPos(1, 1, 2));
 
 		TestBlocks.useBed(helper, player, new BlockPos(1, 1, 2));
@@ -56,7 +57,7 @@ public class PointCreationGameTests {
 
 	@GameTest
 	public void aFourthBedForgetsTheOldestWithAChatMessage(GameTestHelper helper) {
-		ServerPlayer player = TestPlayers.join(helper);
+		ServerPlayer player = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
 		BlockPos[] feet = { new BlockPos(0, 1, 3), new BlockPos(2, 1, 3), new BlockPos(4, 1, 3), new BlockPos(6, 1, 3) };
 		BlockPos[] heads = new BlockPos[feet.length];
 		for (int i = 0; i < feet.length; i++) {
@@ -86,7 +87,7 @@ public class PointCreationGameTests {
 
 	@GameTest
 	public void reusingTheOldestBedMovesItToTheHeadWithoutDuplicate(GameTestHelper helper) {
-		ServerPlayer player = TestPlayers.join(helper);
+		ServerPlayer player = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
 		BlockPos[] feet = { new BlockPos(0, 1, 3), new BlockPos(2, 1, 3), new BlockPos(4, 1, 3) };
 		BlockPos[] heads = new BlockPos[feet.length];
 		for (int i = 0; i < feet.length; i++) {
@@ -105,7 +106,7 @@ public class PointCreationGameTests {
 
 	@GameTest
 	public void reusingTheHeadBedKeepsTheOrderAndStillAnnouncesIt(GameTestHelper helper) {
-		ServerPlayer player = TestPlayers.join(helper);
+		ServerPlayer player = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
 		BlockPos[] feet = { new BlockPos(0, 1, 3), new BlockPos(2, 1, 3) };
 		BlockPos[] heads = new BlockPos[feet.length];
 		for (int i = 0; i < feet.length; i++) {
@@ -124,7 +125,7 @@ public class PointCreationGameTests {
 
 	@GameTest(dimension = "minecraft:the_nether")
 	public void aChargedAnchorInTheNetherMemorizesAnAnchorPoint(GameTestHelper helper) {
-		ServerPlayer player = TestPlayers.join(helper);
+		ServerPlayer player = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
 		BlockPos anchor = new BlockPos(2, 1, 2);
 		TestBlocks.placeChargedAnchor(helper, anchor);
 
@@ -138,7 +139,7 @@ public class PointCreationGameTests {
 
 	@GameTest(dimension = "minecraft:the_nether")
 	public void reusingTheHeadAnchorStillAnnouncesIt(GameTestHelper helper) {
-		ServerPlayer player = TestPlayers.join(helper);
+		ServerPlayer player = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
 		BlockPos first = new BlockPos(1, 1, 2);
 		BlockPos second = new BlockPos(5, 1, 2);
 		TestBlocks.placeChargedAnchor(helper, first);
@@ -157,7 +158,7 @@ public class PointCreationGameTests {
 
 	@GameTest(dimension = "minecraft:the_nether")
 	public void reusingAnAnchorThatIsVanillasPointButNotTheHeadMovesItToTheHead(GameTestHelper helper) {
-		ServerPlayer player = TestPlayers.join(helper);
+		ServerPlayer player = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
 		BlockPos first = new BlockPos(1, 1, 2);
 		BlockPos second = new BlockPos(5, 1, 2);
 		TestBlocks.placeChargedAnchor(helper, first);
@@ -176,8 +177,8 @@ public class PointCreationGameTests {
 
 	@GameTest
 	public void spawnpointOnAnotherPlayerMemorizesACommandPointForThatPlayerOnly(GameTestHelper helper) {
-		ServerPlayer caller = TestPlayers.join(helper);
-		ServerPlayer target = TestPlayers.join(helper);
+		ServerPlayer caller = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
+		ServerPlayer target = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
 		BlockPos pos = new BlockPos(3, 1, 3);
 		BlockPos absolute = helper.absolutePos(pos);
 		CommandSourceStack source = caller.createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS);
@@ -196,8 +197,8 @@ public class PointCreationGameTests {
 
 	@GameTest
 	public void eachPlayerHasTheirOwnMemory(GameTestHelper helper) {
-		ServerPlayer alex = TestPlayers.join(helper);
-		ServerPlayer steve = TestPlayers.join(helper);
+		ServerPlayer alex = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
+		ServerPlayer steve = TestPlayers.join(helper, TestRules.NO_REPLACEMENT);
 		BlockPos foot = new BlockPos(1, 1, 3);
 		BlockPos head = TestBlocks.placeBed(helper, foot);
 

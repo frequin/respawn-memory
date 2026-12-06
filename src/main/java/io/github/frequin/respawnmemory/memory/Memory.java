@@ -18,9 +18,15 @@ public record Memory(List<Point> points) {
 	/** Applies the creation rules (spec section 2) for a newly defined Point. */
 	public Definition define(Point point, Rules rules) {
 		List<Point> next = new ArrayList<>();
+		List<Point> replaced = new ArrayList<>();
 		next.add(point);
 		for (Point remembered : points) {
-			if (!remembered.place().equals(point.place())) {
+			if (remembered.place().equals(point.place())) {
+				continue;
+			}
+			if (remembered.place().isWithin(rules.replaceRadius(), point.place())) {
+				replaced.add(remembered);
+			} else {
 				next.add(remembered);
 			}
 		}
@@ -28,6 +34,6 @@ public record Memory(List<Point> points) {
 		while (next.size() > rules.memorySize()) {
 			forgotten.add(next.removeLast());
 		}
-		return new Definition(new Memory(next), forgotten);
+		return new Definition(new Memory(next), replaced, forgotten);
 	}
 }

@@ -11,6 +11,8 @@ public final class Messages {
 
 	public static final String MEMORIZED = "respawn_memory.point.memorized";
 	public static final String FORGOTTEN = "respawn_memory.point.forgotten";
+	/** One key per kind ({@code .bed}, {@code .anchor}, {@code .command}): French needs the article (« le lit », « l'ancre »). */
+	public static final String REPLACED_PREFIX = "respawn_memory.point.replaced.";
 	public static final String KIND_PREFIX = "respawn_memory.kind.";
 	public static final String DIMENSION_PREFIX = "respawn_memory.dimension";
 
@@ -26,6 +28,11 @@ public final class Messages {
 	public static Component forgotten(Point point) {
 		return Component.translatable(FORGOTTEN,
 			kind(point.kind()), point.x(), point.y(), point.z(), dimension(point.dimension()));
+	}
+
+	/** « Point de réapparition déplacé (remplace le lit à x, z) ». */
+	public static Component replaced(Point point) {
+		return Component.translatable(REPLACED_PREFIX + point.kind().id(), point.x(), point.z());
 	}
 
 	/** The label of a kind: « lit », « ancre », « point fixé par commande ». */

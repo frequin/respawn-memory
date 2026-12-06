@@ -15,12 +15,14 @@ import io.github.frequin.respawnmemory.memory.Memory;
 public class MemoryPersistenceGameTests {
 
 	private static Memory twoBeds(GameTestHelper helper, ServerPlayer player) {
+		TestRules.use(player, TestRules.NO_REPLACEMENT);
 		BlockPos first = new BlockPos(1, 1, 3);
 		BlockPos second = new BlockPos(4, 1, 3);
 		TestBlocks.placeBed(helper, first);
 		TestBlocks.placeBed(helper, second);
 		TestBlocks.useBed(helper, player, first);
 		TestBlocks.useBed(helper, player, second);
+		TestRules.clear(player);
 		Memory memory = PlayerMemory.get(player);
 		helper.assertValueEqual(memory.points().size(), 2, "Points in the Memory");
 		return memory;
