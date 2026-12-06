@@ -20,7 +20,7 @@ public final class VanillaImport {
 	}
 
 	static void onJoin(ServerPlayer player) {
-		if (player.hasAttached(PlayerMemory.ATTACHMENT)) {
+		if (!RespawnMemory.isActive(player.level().getServer()) || player.hasAttached(PlayerMemory.ATTACHMENT)) {
 			return;
 		}
 		ServerPlayer.RespawnConfig config = player.getRespawnConfig();

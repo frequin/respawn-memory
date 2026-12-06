@@ -12,7 +12,8 @@ import io.github.frequin.respawnmemory.PointDefinitions;
 
 /**
  * Bed source: a bed sets the respawn point in {@code startSleepInBed}, whenever its rule allows it, even on the same
- * bed (so re-using the head bed reaches us too). Vanilla's chat message is replaced by ours.
+ * bed (so re-using the head bed reaches us too). Vanilla's chat message is replaced by ours, except in hardcore where
+ * vanilla is left alone.
  */
 @Mixin(ServerPlayer.class)
 public abstract class ServerPlayerMixin {

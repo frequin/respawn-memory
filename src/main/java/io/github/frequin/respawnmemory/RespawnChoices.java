@@ -27,14 +27,18 @@ public final class RespawnChoices {
 
 	/**
 	 * Chooses the Point for {@code player}, about to respawn. Skipped Points are announced right away, so their messages
-	 * come before vanilla's "no respawn block" message when no Point is valid. An empty Memory leaves vanilla alone.
+	 * come before vanilla's "no respawn block" message when no Point is valid. An empty Memory, or a hardcore world,
+	 * leaves vanilla alone.
 	 */
 	public static void choose(ServerPlayer player) {
+		MinecraftServer server = player.level().getServer();
+		if (!RespawnMemory.isActive(server)) {
+			return;
+		}
 		Memory memory = PlayerMemory.get(player);
 		if (memory.points().isEmpty()) {
 			return;
 		}
-		MinecraftServer server = player.level().getServer();
 		Choice choice = Choice.of(memory, point -> validity(server, point));
 		if (!choice.memory().equals(memory)) {
 			PlayerMemory.set(player, choice.memory());

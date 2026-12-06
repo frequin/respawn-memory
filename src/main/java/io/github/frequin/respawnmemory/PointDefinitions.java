@@ -21,10 +21,14 @@ public final class PointDefinitions {
 	 * instead of vanilla's silent no-op), with the {@code showMessage} vanilla was about to use. Returns the
 	 * {@code showMessage} to give vanilla: {@code false}, since our message replaces vanilla's "Respawn point set".
 	 * <p>
-	 * A {@code null} config (vanilla reset) leaves the Memory alone.
+	 * In a hardcore world it does nothing and leaves {@code showMessage} as it was (vanilla alone). A {@code null} config
+	 * (vanilla reset) leaves the Memory alone.
 	 */
 	public static boolean define(ServerPlayer player, ServerPlayer.RespawnConfig config, boolean showMessage) {
 		MinecraftServer server = player.level().getServer();
+		if (!RespawnMemory.isActive(server)) {
+			return showMessage;
+		}
 		if (config != null) {
 			define(player, server, config);
 		}

@@ -6,6 +6,7 @@
   "environment": "*",
   "entrypoints": {
     "main": [
+      "io.github.frequin.respawnmemory.gametest.TestHardcore",
       "io.github.frequin.respawnmemory.gametest.TestDaytime"
     ],
     "fabric-gametest": [
@@ -16,7 +17,8 @@
       "io.github.frequin.respawnmemory.gametest.ClientRequirementGameTests",
       "io.github.frequin.respawnmemory.gametest.VanillaImportGameTests",
       "io.github.frequin.respawnmemory.gametest.RespawnChoiceGameTests",
-      "io.github.frequin.respawnmemory.gametest.GameRulesGameTests"
+      "io.github.frequin.respawnmemory.gametest.GameRulesGameTests",
+      "io.github.frequin.respawnmemory.gametest.HardcoreGameTests"
     ]
   },
   "mixins": [
