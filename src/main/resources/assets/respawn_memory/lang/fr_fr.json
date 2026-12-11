@@ -1,1 +1,24 @@
-{}
+{
+  "respawn_memory.point.memorized": "Point de réapparition mémorisé (%s/%s)",
+  "respawn_memory.point.forgotten": "Point oublié : %s à %s %s %s (%s)",
+  "respawn_memory.skipped.bed.obstructed": "Lit à %s %s %s obstrué : réapparition au point suivant",
+  "respawn_memory.skipped.bed.gone": "Lit à %s %s %s détruit : réapparition au point suivant",
+  "respawn_memory.skipped.anchor.empty": "Ancre à %s %s %s vide : réapparition au point suivant",
+  "respawn_memory.skipped.anchor.obstructed": "Ancre à %s %s %s obstruée : réapparition au point suivant",
+  "respawn_memory.skipped.anchor.gone": "Ancre à %s %s %s détruite : réapparition au point suivant",
+  "respawn_memory.skipped.command.obstructed": "Point fixé par commande à %s %s %s obstrué : réapparition au point suivant",
+  "respawn_memory.skipped.command.gone": "Point fixé par commande à %s %s %s introuvable : réapparition au point suivant",
+  "respawn_memory.point.replaced.bed": "Point de réapparition déplacé (remplace le lit à %s, %s)",
+  "respawn_memory.point.replaced.anchor": "Point de réapparition déplacé (remplace l'ancre à %s, %s)",
+  "respawn_memory.point.replaced.command": "Point de réapparition déplacé (remplace le point fixé par commande à %s, %s)",
+  "respawn_memory.kind.bed": "lit",
+  "respawn_memory.kind.anchor": "ancre",
+  "respawn_memory.kind.command": "point fixé par commande",
+  "respawn_memory.dimension.minecraft.overworld": "Overworld",
+  "respawn_memory.dimension.minecraft.the_nether": "Nether",
+  "respawn_memory.dimension.minecraft.the_end": "End",
+  "gamerule.respawn_memory.memory_size": "Taille de la Mémoire de réapparition",
+  "gamerule.respawn_memory.memory_size.description": "Nombre de points de réapparition mémorisés par joueur (1 à 9).",
+  "gamerule.respawn_memory.replace_radius": "Rayon de remplacement",
+  "gamerule.respawn_memory.replace_radius.description": "Un nouveau point de réapparition remplace les points mémorisés à moins de ce nombre de blocs, à l'horizontale, dans la même dimension (0 à 4096, 0 = pas de remplacement)."
+}

@@ -2,7 +2,13 @@
   "required": true,
   "package": "io.github.frequin.respawnmemory.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "RespawnAnchorBlockMixin",
+    "RespawnChoiceMixin",
+    "ServerPlayerInvoker",
+    "ServerPlayerMixin",
+    "SetSpawnCommandMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1

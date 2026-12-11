@@ -4,6 +4,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.server.MinecraftServer;
+
+import io.github.frequin.respawnmemory.network.ClientRequirement;
 
 public class RespawnMemory implements ModInitializer {
 
@@ -12,7 +15,19 @@ public class RespawnMemory implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		RespawnMemoryGameRules.register();
+		PlayerMemory.register();
+		ClientRequirement.register();
+		VanillaImport.register();
 		LOGGER.info("Respawn Memory loaded");
+	}
+
+	/**
+	 * Whether the mod acts on this server. In a hardcore world (the world's own flag) it does nothing: every hook
+	 * leaves vanilla alone.
+	 */
+	public static boolean isActive(MinecraftServer server) {
+		return !server.isHardcore();
 	}
 
 }

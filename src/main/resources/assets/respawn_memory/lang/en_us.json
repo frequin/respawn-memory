@@ -1,1 +1,24 @@
-{}
+{
+  "respawn_memory.point.memorized": "Respawn point memorized (%s/%s)",
+  "respawn_memory.point.forgotten": "Forgotten point: %s at %s %s %s (%s)",
+  "respawn_memory.skipped.bed.obstructed": "Bed at %s %s %s obstructed: respawning at the next point",
+  "respawn_memory.skipped.bed.gone": "Bed at %s %s %s destroyed: respawning at the next point",
+  "respawn_memory.skipped.anchor.empty": "Anchor at %s %s %s empty: respawning at the next point",
+  "respawn_memory.skipped.anchor.obstructed": "Anchor at %s %s %s obstructed: respawning at the next point",
+  "respawn_memory.skipped.anchor.gone": "Anchor at %s %s %s destroyed: respawning at the next point",
+  "respawn_memory.skipped.command.obstructed": "Point set by command at %s %s %s obstructed: respawning at the next point",
+  "respawn_memory.skipped.command.gone": "Point set by command at %s %s %s missing: respawning at the next point",
+  "respawn_memory.point.replaced.bed": "Respawn point moved (replaces the bed at %s, %s)",
+  "respawn_memory.point.replaced.anchor": "Respawn point moved (replaces the anchor at %s, %s)",
+  "respawn_memory.point.replaced.command": "Respawn point moved (replaces the point set by command at %s, %s)",
+  "respawn_memory.kind.bed": "bed",
+  "respawn_memory.kind.anchor": "anchor",
+  "respawn_memory.kind.command": "point set by command",
+  "respawn_memory.dimension.minecraft.overworld": "Overworld",
+  "respawn_memory.dimension.minecraft.the_nether": "Nether",
+  "respawn_memory.dimension.minecraft.the_end": "End",
+  "gamerule.respawn_memory.memory_size": "Respawn memory size",
+  "gamerule.respawn_memory.memory_size.description": "How many respawn points each player remembers (1 to 9).",
+  "gamerule.respawn_memory.replace_radius": "Replacement radius",
+  "gamerule.respawn_memory.replace_radius.description": "A new respawn point replaces the remembered points closer than this many blocks, horizontally, in the same dimension (0 to 4096, 0 = no replacement)."
+}

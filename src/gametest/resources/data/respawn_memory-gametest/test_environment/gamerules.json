@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:game_rules",
+  "rules": {
+    "respawn_memory:memory_size": 3,
+    "respawn_memory:replace_radius": 256
+  }
+}
