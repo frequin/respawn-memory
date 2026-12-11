@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-/** Out-of-bounds values are brought back to the nearest bound (spec section 4). */
+/** Out-of-bounds values are brought back to the nearest bound. */
 class RulesTest {
 
 	@Test

@@ -14,7 +14,7 @@ import com.google.gson.reflect.TypeToken;
 
 import org.junit.jupiter.api.Test;
 
-/** Both languages ship every text, and the French texts are those of the spec (section 5). */
+/** Both languages ship every text, and the French texts read as intended. */
 class TranslationsTest {
 
 	private static Map<String, String> lang(String code) throws Exception {
@@ -30,7 +30,7 @@ class TranslationsTest {
 	}
 
 	@Test
-	void frenchTextsAreThoseOfTheSpec() throws Exception {
+	void frenchTextsReadAsIntended() throws Exception {
 		Map<String, String> fr = lang("fr_fr");
 
 		assertEquals("Point de réapparition mémorisé (2/3)", String.format(fr.get("respawn_memory.point.memorized"), 2, 3));
@@ -64,7 +64,7 @@ class TranslationsTest {
 	}
 
 	@Test
-	void frenchSkippedPointTextsAreThoseOfTheSpec() throws Exception {
+	void frenchSkippedPointTextsReadAsIntended() throws Exception {
 		Map<String, String> fr = lang("fr_fr");
 
 		assertEquals("Lit à 10 64 -20 obstrué : réapparition au point suivant", String.format(fr.get("respawn_memory.skipped.bed.obstructed"), 10, 64, -20));

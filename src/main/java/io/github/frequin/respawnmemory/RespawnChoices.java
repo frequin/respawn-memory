@@ -16,9 +16,9 @@ import io.github.frequin.respawnmemory.memory.Validity;
 import io.github.frequin.respawnmemory.mixin.ServerPlayerInvoker;
 
 /**
- * The choice of the Point at respawn (spec section 2): runs just before vanilla resolves the player's respawn point,
- * puts the most recent valid Point in vanilla's config and lets vanilla respawn the player there (consuming an anchor
- * charge by its own rules).
+ * The choice of the Point at respawn (see docs/adr/0002-respawn-delegated-to-vanilla.md): runs just before vanilla
+ * resolves the player's respawn point, puts the most recent valid Point in vanilla's config and lets vanilla respawn
+ * the player there (consuming an anchor charge by its own rules).
  */
 public final class RespawnChoices {
 
@@ -70,7 +70,7 @@ public final class RespawnChoices {
 	 * or anchor of the Point is gone (removed), an anchor is empty, or the place is obstructed (kept).
 	 * <p>
 	 * A command Point that is not forced is gone too: {@code /spawnpoint} always forces, so it can only be a vanilla point
-	 * imported after its bed or anchor vanished (spec section 6), which vanilla will never accept again.
+	 * imported after its bed or anchor vanished (see {@link VanillaImport}), which vanilla will never accept again.
 	 */
 	static Validity validity(MinecraftServer server, Point point) {
 		ServerLevel level = server.getLevel(Points.dimension(point));

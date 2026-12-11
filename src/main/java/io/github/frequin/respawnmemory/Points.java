@@ -54,7 +54,7 @@ public final class Points {
 	}
 
 	/**
-	 * The kind a block gives a Point (spec section 6): bed if {@code #minecraft:beds}, anchor if a respawn anchor, command
+	 * The kind a block gives a Point: bed if {@code #minecraft:beds}, anchor if a respawn anchor, command
 	 * otherwise. At respawn, also tells whether a bed or anchor Point still has its block.
 	 */
 	public static Kind kindOf(BlockState state) {

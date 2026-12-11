@@ -6,7 +6,7 @@ import java.util.Optional;
 import java.util.function.Function;
 
 /**
- * The choice of a Point at respawn (spec section 2): the most recent valid Point, the Points skipped before it, and
+ * The choice of a Point at respawn: the most recent valid Point, the Points skipped before it, and
  * the Memory without the skipped Points whose block is gone. The choice never reorders the Memory.
  *
  * @param chosen  the Point to respawn at, empty when no Point is valid (vanilla then uses the world spawn)

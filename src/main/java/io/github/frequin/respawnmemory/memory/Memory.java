@@ -15,7 +15,7 @@ public record Memory(List<Point> points) {
 		points = List.copyOf(points);
 	}
 
-	/** Applies the creation rules (spec section 2) for a newly defined Point. */
+	/** Applies the creation rules for a newly defined Point. */
 	public Definition define(Point point, Rules rules) {
 		List<Point> next = new ArrayList<>();
 		List<Point> replaced = new ArrayList<>();

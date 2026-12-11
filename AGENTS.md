@@ -1,6 +1,6 @@
 # Respawn Memory
 
-La spec qui fait foi est `docs/spec.md`. Le vocabulaire du domaine est dans `GLOSSARY.md`.
+Domain vocabulary is in `GLOSSARY.md`; design decisions are recorded as ADRs in `docs/adr/`.
 
 ## Agent skills
 

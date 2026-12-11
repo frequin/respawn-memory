@@ -16,8 +16,9 @@ import net.minecraft.resources.Identifier;
 import io.github.frequin.respawnmemory.RespawnMemory;
 
 /**
- * The mod is required on the client (spec section 5). At the configuration phase, a client that does not advertise
- * the {@link Handshake} channel is disconnected. The client advertises it by registering a receiver for it.
+ * The mod is required on the client (docs/adr/0003-required-on-client.md). At the configuration phase, a client
+ * that does not advertise the {@link Handshake} channel is disconnected. The client advertises it by
+ * registering a receiver for it.
  */
 public final class ClientRequirement {
 

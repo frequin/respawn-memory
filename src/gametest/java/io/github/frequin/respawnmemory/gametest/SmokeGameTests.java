@@ -6,7 +6,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 
 import io.github.frequin.respawnmemory.RespawnMemory;
 
-/** The mod loads on a dedicated server on its own, without any other house mod. */
+/** The mod loads on a dedicated server with only Fabric API alongside it. */
 public class SmokeGameTests {
 
 	@GameTest

@@ -24,7 +24,7 @@ public class RespawnMemory implements ModInitializer {
 
 	/**
 	 * Whether the mod acts on this server. In a hardcore world (the world's own flag) it does nothing: every hook
-	 * leaves vanilla alone (spec sections 2 and 6).
+	 * leaves vanilla alone.
 	 */
 	public static boolean isActive(MinecraftServer server) {
 		return !server.isHardcore();

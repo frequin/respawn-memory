@@ -9,7 +9,7 @@ Respawn Memory is a Minecraft (Fabric) mod that remembers your last respawn poin
 - One memory for all dimensions. No command, no screen; short messages explain what happens.
 - Inactive in Hardcore worlds.
 
-Status: in development. See [the spec](docs/spec.md) (French).
+Status: in development. Design decisions are recorded in [docs/adr](docs/adr/).
 
 ## Requirements
 

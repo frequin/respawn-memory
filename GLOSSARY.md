@@ -1,25 +1,25 @@
-# Mémoire de réapparition
+# Respawn Memory
 
-Mod Minecraft (Fabric) qui garde les derniers lieux de réapparition d'un joueur et le fait réapparaître au plus récent encore utilisable.
+Minecraft (Fabric) mod that remembers a player's last respawn locations and respawns them at the most recent one still usable.
 
-## Langage
+## Language
 
-**Mémoire de réapparition**:
-Les derniers lieux de réapparition distincts définis par le joueur (trois par défaut). Il réapparaît au plus récent encore utilisable.
-_Avoid_: historique de spawn, respawn multiple
+**Respawn Memory**:
+The last distinct respawn locations set by a player (three by default), ordered from most recent to oldest. The player respawns at the most recent **Valid Point**.
+_Avoid_: spawn history, multi-respawn
 
 **Point**:
-Un lieu de réapparition mémorisé. Il garde sa position (dimension + bloc), son orientation et sa sorte : lit, ancre (ancre de réapparition) ou commande (`/spawnpoint`).
+A remembered respawn location. It keeps its position (dimension + block), its orientation and its kind: bed, anchor (respawn anchor) or command (`/spawnpoint`).
 _Avoid_: spawn, home, waypoint
 
-**Point le plus récent**:
-La tête de la Mémoire. Les Points sont rangés du plus récent au plus ancien.
-_Avoid_: dernier point, point actif
+**Most recent Point**:
+The head of the **Respawn Memory**.
+_Avoid_: last point, active point
 
-**Rayon de remplacement**:
-Distance horizontale, dans la même dimension, en dessous de laquelle un nouveau Point remplace un Point mémorisé.
-_Avoid_: rayon de fusion, zone
+**Replace radius**:
+Horizontal distance, within the same dimension, below which a new **Point** replaces a remembered **Point**.
+_Avoid_: merge radius, zone
 
-**Point valide**:
-Point où la validation vanilla accepte de faire réapparaître le joueur à l'instant de la réapparition (bloc présent, ancre chargée, place libre).
-_Avoid_: point utilisable, point disponible
+**Valid Point**:
+A **Point** where vanilla validation accepts to respawn the player at the moment of respawning (block present, anchor charged, room to stand).
+_Avoid_: usable point, available point

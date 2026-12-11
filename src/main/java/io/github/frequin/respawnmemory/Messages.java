@@ -9,7 +9,7 @@ import io.github.frequin.respawnmemory.memory.Choice;
 import io.github.frequin.respawnmemory.memory.Kind;
 import io.github.frequin.respawnmemory.memory.Point;
 
-/** The mod's player-facing texts (spec section 5). Every text goes through a {@code respawn_memory.} key. */
+/** The mod's player-facing texts. Every text goes through a {@code respawn_memory.} key. */
 public final class Messages {
 
 	public static final String MEMORIZED = "respawn_memory.point.memorized";

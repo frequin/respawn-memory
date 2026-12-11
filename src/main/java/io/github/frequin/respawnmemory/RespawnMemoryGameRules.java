@@ -13,8 +13,8 @@ import net.minecraft.world.level.gamerules.GameRuleCategory;
 import io.github.frequin.respawnmemory.memory.Rules;
 
 /**
- * The balancing gamerules (spec section 4): per world, set by an op in game, shown in the "Player" category of the world
- * creation screen.
+ * The balancing gamerules (docs/adr/0001-gamerules-not-config-files.md): per world, set by an op in game, shown in
+ * the "Player" category of the world creation screen.
  * <p>
  * Out-of-bounds values: {@code /gamerule} and the world creation screen refuse them (Fabric {@code range}); a value
  * that still gets in (edited save, another mod setting it directly) is brought back to the nearest bound when the save

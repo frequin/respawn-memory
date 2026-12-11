@@ -13,10 +13,10 @@ public record Rules(int memorySize, int replaceRadius) {
 	public static final int MIN_REPLACE_RADIUS = 0;
 	public static final int MAX_REPLACE_RADIUS = 4096;
 
-	/** The mod's defaults (spec section 4). */
+	/** The mod's defaults. */
 	public static final Rules DEFAULT = new Rules(3, 256);
 
-	/** The rules for these values, each brought back to its nearest bound when out of bounds (spec section 4). */
+	/** The rules for these values, each brought back to its nearest bound when out of bounds. */
 	public static Rules clamped(int memorySize, int replaceRadius) {
 		return new Rules(clampMemorySize(memorySize), clampReplaceRadius(replaceRadius));
 	}

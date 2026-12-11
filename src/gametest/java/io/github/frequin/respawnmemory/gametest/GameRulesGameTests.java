@@ -22,8 +22,8 @@ import io.github.frequin.respawnmemory.memory.Point;
 import io.github.frequin.respawnmemory.memory.Rules;
 
 /**
- * Gamerules {@code respawn_memory:memory_size} and {@code respawn_memory:replace_radius} (issue #4, spec section 4,
- * acceptance criteria 12 and 13).
+ * Gamerules {@code respawn_memory:memory_size} and {@code respawn_memory:replace_radius} (issue #4).
+ * Why gamerules: docs/adr/0001-gamerules-not-config-files.md.
  * <p>
  * The gamerules are server-wide, so these tests run in a batch of their own ({@link #ENVIRONMENT}, which also starts
  * them from the mod defaults and puts the previous values back afterwards). Within the batch, each test sets the
@@ -112,7 +112,6 @@ public class GameRulesGameTests {
 		helper.succeed();
 	}
 
-	/** Acceptance criterion 12. */
 	@GameTest(environment = ENVIRONMENT)
 	public void withRadiusZeroTwoNeighbouringBedsAreBothKeptAndReusingOneMakesNoDuplicate(GameTestHelper helper) {
 		ServerPlayer player = TestPlayers.join(helper);
@@ -140,7 +139,7 @@ public class GameRulesGameTests {
 	}
 
 	/**
-	 * Acceptance criterion 13: memory_size 3 to 1, the Points stay until the next bed, which forgets the two oldest with
+	 * memory_size 3 to 1, the Points stay until the next bed, which forgets the two oldest with
 	 * two messages. "Two" holds when that next bed is the most recent one (C) used again; a new bed forgets all three
 	 * (see the next test).
 	 */

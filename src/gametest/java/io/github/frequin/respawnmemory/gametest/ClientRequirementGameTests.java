@@ -8,8 +8,9 @@ import net.minecraft.network.chat.contents.PlainTextContents;
 import io.github.frequin.respawnmemory.network.ClientRequirement;
 
 /**
- * Spec section 5: the mod is required on the client. The decision is taken at the configuration phase from the
- * channels the client advertises; the real connection path (a modless client) is checked by hand.
+ * The mod is required on the client (docs/adr/0003-required-on-client.md). The decision is taken at the
+ * configuration phase from the channels the client advertises; the real connection path (a modless
+ * client) is checked by hand.
  */
 public class ClientRequirementGameTests {
 
